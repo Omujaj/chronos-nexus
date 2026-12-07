@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronos-nexus"
+version = "1.0.0"
+description = "Autonomous interstellar civilization optimization: dynamic graphs, Pareto routing, min-cost flow, scheduling, knapsack and incremental replanning"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Chronos Nexus" }]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+chronos = "chronos.cli:main"
+
+[tool.setuptools]
+packages = ["chronos"]
+
+[tool.setuptools.package-data]
+chronos = ["py.typed"]

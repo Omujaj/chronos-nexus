@@ -1,0 +1,32 @@
+{
+  "generator": "clustered-ring-v1",
+  "seed": 2026,
+  "specification": "clustered galaxy: ring of dense clusters, bidirectional lanes, wormholes, resource-specialised worlds, multi-resource demand, mixed mission priorities",
+  "datasets": [
+    {
+      "tier": "small",
+      "path": "datasets/small_2026.json",
+      "planets": 100,
+      "routes": 500,
+      "missions": 50,
+      "spacecraft": 24,
+      "events": 12
+    },
+    {
+      "tier": "medium",
+      "path": "datasets/medium_2026.json.gz",
+      "planets": 1000,
+      "routes": 10000,
+      "missions": 500,
+      "spacecraft": 140,
+      "events": 12
+    }
+  ],
+  "reproduce": {
+    "small": "python -m chronos generate --tier small --seed 2026 --output datasets/small_2026.json --compact",
+    "medium": "python -m chronos generate --tier medium --seed 2026 --output datasets/medium_2026.json.gz --compact",
+    "large": "python -m chronos generate --tier large --seed 2026 --output datasets/large_2026.json.gz --compact",
+    "extreme": "python -m chronos generate --tier extreme --seed 2026 --output datasets/extreme_2026.json.gz --compact"
+  },
+  "note": "Large and extreme files are generated on demand because the extreme JSON is roughly 1 GB; the generator is deterministic and needs no download."
+}

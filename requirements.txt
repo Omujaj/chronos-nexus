@@ -1,0 +1,4 @@
+# Runtime: Python 3.11+ standard library only.
+# The benchmark figure renderer optionally uses Pillow (already available in many
+# environments); install it only if you need to regenerate PNG charts.
+# Pillow>=10.0

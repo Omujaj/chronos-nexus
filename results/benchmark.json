@@ -1,0 +1,1043 @@
+{
+  "generated_by": "chronos-nexus",
+  "seed": 2026,
+  "budget_ms": 180000.0,
+  "tiers": [
+    "small",
+    "medium",
+    "large",
+    "extreme"
+  ],
+  "runs": [
+    {
+      "policy": "meta",
+      "scenario": {
+        "name": "synth-small-2026",
+        "tier": "small",
+        "planets": 101,
+        "routes": 504,
+        "wormholes": 2,
+        "spacecraft": 24,
+        "missions": 111,
+        "events": 12,
+        "population": 16152877.067,
+        "budget": 900.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "astar",
+        "route_expansions": 120000,
+        "route_cache_size": 40000,
+        "allocation_strategy": "mcmf",
+        "scheduling_strategy": "beam",
+        "infrastructure_strategy": "bnb",
+        "max_craft_candidates": 10,
+        "max_allocation_sinks": 120,
+        "max_donors_per_sink": 10,
+        "max_infra_candidates": 800,
+        "local_search": true,
+        "replan_full_threshold": 0.35,
+        "note": "meta: size-aware portfolio; event-scoped"
+      },
+      "quality": 92.1153,
+      "competition": 91.5348,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.8197,
+        "economic_growth": 12.9775,
+        "scientific_progress": 4.5,
+        "territorial_expansion": 7.0,
+        "mission_success": 14.0869
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.99249,
+        "economy": 0.92696,
+        "science": 0.45,
+        "expansion": 1.0,
+        "mission_success": 0.93913,
+        "shortage": 0.00751,
+        "waste": 0.00249,
+        "transport_index": 0.00047,
+        "risk_index": 0.04546,
+        "time_norm": 0.00622,
+        "memory_norm": 0.00618
+      },
+      "missions_completed": 101,
+      "missions_failed": 9,
+      "missions_pending": 1,
+      "missions_total": 111,
+      "delivered": 28053.96,
+      "shortage": 14803.69,
+      "waste": 5224.54,
+      "assignments": 146,
+      "builds_completed": 7,
+      "route_failures": 8,
+      "execution_seconds": 1.12,
+      "peak_memory_mb": 25.32,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 39.726,
+      "max_replan_ms": 117.591,
+      "route_queries": 29844,
+      "cache_hit_rate": 0.8942,
+      "nodes_expanded": 30877,
+      "schedule_candidates": 10739,
+      "search_reduction": 98.976,
+      "cache_invalidations": 2074,
+      "replan_preserved": 618,
+      "replan_invalidated": 6,
+      "replan_recomputed_missions": 7,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 0.9904,
+      "replan_scope": [
+        {
+          "elapsed_ms": 58.795,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 3,
+          "recomputed_missions": 0,
+          "event": "route_unavailable"
+        },
+        {
+          "elapsed_ms": 0.259,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 3,
+          "recomputed_missions": 0,
+          "event": "wormhole_collapse"
+        },
+        {
+          "elapsed_ms": 117.591,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 0,
+          "event": "periodic"
+        },
+        {
+          "elapsed_ms": 2.292,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 8,
+          "recomputed_missions": 0,
+          "event": "new_colony"
+        },
+        {
+          "elapsed_ms": 110.609,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 1,
+          "recomputed_missions": 0,
+          "event": "route_unavailable"
+        },
+        {
+          "elapsed_ms": 111.57,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 0,
+          "event": "periodic"
+        }
+      ]
+    },
+    {
+      "policy": "baseline",
+      "scenario": {
+        "name": "synth-small-2026",
+        "tier": "small",
+        "planets": 101,
+        "routes": 504,
+        "wormholes": 2,
+        "spacecraft": 24,
+        "missions": 109,
+        "events": 12,
+        "population": 16152029.91,
+        "budget": 900.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "tree",
+        "route_expansions": 1,
+        "route_cache_size": 800,
+        "allocation_strategy": "cwaf",
+        "scheduling_strategy": "greedy",
+        "infrastructure_strategy": "greedy",
+        "max_craft_candidates": 4,
+        "max_allocation_sinks": 40,
+        "max_donors_per_sink": 3,
+        "max_infra_candidates": 120,
+        "local_search": false,
+        "replan_full_threshold": 0.35,
+        "note": "baseline: cheapest search effort; event-scoped"
+      },
+      "quality": 89.8276,
+      "competition": 89.2785,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.7434,
+        "economic_growth": 12.9841,
+        "scientific_progress": 4.5,
+        "territorial_expansion": 7.0,
+        "mission_success": 11.9163
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.98931,
+        "economy": 0.92743,
+        "science": 0.45,
+        "expansion": 1.0,
+        "mission_success": 0.79442,
+        "shortage": 0.01069,
+        "waste": 0.00249,
+        "transport_index": 0.00086,
+        "risk_index": 0.04897,
+        "time_norm": 0.00054,
+        "memory_norm": 0.00618
+      },
+      "missions_completed": 84,
+      "missions_failed": 13,
+      "missions_pending": 12,
+      "missions_total": 109,
+      "delivered": 21513.12,
+      "shortage": 21072.35,
+      "waste": 5224.54,
+      "assignments": 139,
+      "builds_completed": 8,
+      "route_failures": 15,
+      "execution_seconds": 0.097,
+      "peak_memory_mb": 25.32,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 3.576,
+      "max_replan_ms": 9.345,
+      "route_queries": 2623,
+      "cache_hit_rate": 0.6657,
+      "nodes_expanded": 4,
+      "schedule_candidates": 598,
+      "search_reduction": 99.998,
+      "cache_invalidations": 669,
+      "replan_preserved": 690,
+      "replan_invalidated": 6,
+      "replan_recomputed_missions": 7,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 0.9914,
+      "replan_scope": [
+        {
+          "elapsed_ms": 6.094,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 13,
+          "recomputed_missions": 0,
+          "event": "route_unavailable"
+        },
+        {
+          "elapsed_ms": 0.203,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 13,
+          "recomputed_missions": 0,
+          "event": "wormhole_collapse"
+        },
+        {
+          "elapsed_ms": 9.201,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 11,
+          "event": "periodic"
+        },
+        {
+          "elapsed_ms": 1.532,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 17,
+          "recomputed_missions": 0,
+          "event": "new_colony"
+        },
+        {
+          "elapsed_ms": 7.408,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 4,
+          "recomputed_missions": 0,
+          "event": "route_unavailable"
+        },
+        {
+          "elapsed_ms": 6.71,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 2,
+          "event": "periodic"
+        }
+      ]
+    },
+    {
+      "policy": "meta",
+      "scenario": {
+        "name": "synth-medium-2026",
+        "tier": "medium",
+        "planets": 1001,
+        "routes": 10004,
+        "wormholes": 220,
+        "spacecraft": 140,
+        "missions": 563,
+        "events": 12,
+        "population": 144828179.842,
+        "budget": 1800.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "astar",
+        "route_expansions": 120000,
+        "route_cache_size": 40000,
+        "allocation_strategy": "mcmf",
+        "scheduling_strategy": "greedy_ls",
+        "infrastructure_strategy": "dp",
+        "max_craft_candidates": 10,
+        "max_allocation_sinks": 120,
+        "max_donors_per_sink": 10,
+        "max_infra_candidates": 800,
+        "local_search": true,
+        "replan_full_threshold": 0.35,
+        "note": "meta: size-aware portfolio; event-scoped"
+      },
+      "quality": 91.075,
+      "competition": 89.2434,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.6877,
+        "economic_growth": 12.8761,
+        "scientific_progress": 4.5,
+        "territorial_expansion": 7.0,
+        "mission_success": 13.467
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.98699,
+        "economy": 0.91972,
+        "science": 0.45,
+        "expansion": 1.0,
+        "mission_success": 0.8978,
+        "shortage": 0.01301,
+        "waste": 0.00406,
+        "transport_index": 0.00063,
+        "risk_index": 0.07674,
+        "time_norm": 0.08051,
+        "memory_norm": 0.01196
+      },
+      "missions_completed": 497,
+      "missions_failed": 66,
+      "missions_pending": 0,
+      "missions_total": 563,
+      "delivered": 100685.98,
+      "shortage": 237738.89,
+      "waste": 78646.17,
+      "assignments": 654,
+      "builds_completed": 21,
+      "route_failures": 59,
+      "execution_seconds": 14.491,
+      "peak_memory_mb": 48.98,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 179.163,
+      "max_replan_ms": 602.339,
+      "route_queries": 63361,
+      "cache_hit_rate": 0.7572,
+      "nodes_expanded": 657433,
+      "schedule_candidates": 26408,
+      "search_reduction": 98.963,
+      "cache_invalidations": 12796,
+      "replan_preserved": 3426,
+      "replan_invalidated": 6,
+      "replan_recomputed_missions": 9,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 0.9983,
+      "replan_scope": [
+        {
+          "elapsed_ms": 0.525,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 102,
+          "recomputed_missions": 0,
+          "event": "route_risk_increase"
+        },
+        {
+          "elapsed_ms": 3.545,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 70,
+          "recomputed_missions": 0,
+          "event": "production_drop"
+        },
+        {
+          "elapsed_ms": 346.981,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 54,
+          "event": "periodic"
+        },
+        {
+          "elapsed_ms": 17.048,
+          "mode": "incremental",
+          "invalidated": 2,
+          "preserved": 61,
+          "recomputed_missions": 2,
+          "event": "mechanical_failure"
+        },
+        {
+          "elapsed_ms": 0.427,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 63,
+          "recomputed_missions": 0,
+          "event": "route_risk_increase"
+        },
+        {
+          "elapsed_ms": 411.348,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 0,
+          "event": "periodic"
+        }
+      ]
+    },
+    {
+      "policy": "baseline",
+      "scenario": {
+        "name": "synth-medium-2026",
+        "tier": "medium",
+        "planets": 1001,
+        "routes": 10004,
+        "wormholes": 220,
+        "spacecraft": 140,
+        "missions": 560,
+        "events": 12,
+        "population": 144829940.023,
+        "budget": 1800.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "tree",
+        "route_expansions": 1,
+        "route_cache_size": 800,
+        "allocation_strategy": "cwaf",
+        "scheduling_strategy": "greedy",
+        "infrastructure_strategy": "greedy",
+        "max_craft_candidates": 4,
+        "max_allocation_sinks": 40,
+        "max_donors_per_sink": 3,
+        "max_infra_candidates": 120,
+        "local_search": false,
+        "replan_full_threshold": 0.35,
+        "note": "baseline: cheapest search effort; event-scoped"
+      },
+      "quality": 88.537,
+      "competition": 87.5472,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.6908,
+        "economic_growth": 12.8553,
+        "scientific_progress": 4.5,
+        "territorial_expansion": 7.0,
+        "mission_success": 10.975
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.98712,
+        "economy": 0.91824,
+        "science": 0.45,
+        "expansion": 1.0,
+        "mission_success": 0.73166,
+        "shortage": 0.01288,
+        "waste": 0.00403,
+        "transport_index": 0.00185,
+        "risk_index": 0.08295,
+        "time_norm": 0.00478,
+        "memory_norm": 0.01196
+      },
+      "missions_completed": 359,
+      "missions_failed": 66,
+      "missions_pending": 135,
+      "missions_total": 560,
+      "delivered": 70558.19,
+      "shortage": 235317.14,
+      "waste": 78240.91,
+      "assignments": 528,
+      "builds_completed": 21,
+      "route_failures": 63,
+      "execution_seconds": 0.86,
+      "peak_memory_mb": 48.98,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 22.67,
+      "max_replan_ms": 58.011,
+      "route_queries": 6635,
+      "cache_hit_rate": 0.5249,
+      "nodes_expanded": 4,
+      "schedule_candidates": 2626,
+      "search_reduction": 100.0,
+      "cache_invalidations": 825,
+      "replan_preserved": 4356,
+      "replan_invalidated": 4,
+      "replan_recomputed_missions": 7,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 0.9991,
+      "replan_scope": [
+        {
+          "elapsed_ms": 0.688,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 202,
+          "recomputed_missions": 0,
+          "event": "route_risk_increase"
+        },
+        {
+          "elapsed_ms": 3.581,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 165,
+          "recomputed_missions": 0,
+          "event": "production_drop"
+        },
+        {
+          "elapsed_ms": 48.771,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 153,
+          "event": "periodic"
+        },
+        {
+          "elapsed_ms": 1.434,
+          "mode": "incremental",
+          "invalidated": 1,
+          "preserved": 160,
+          "recomputed_missions": 1,
+          "event": "mechanical_failure"
+        },
+        {
+          "elapsed_ms": 0.766,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 161,
+          "recomputed_missions": 0,
+          "event": "route_risk_increase"
+        },
+        {
+          "elapsed_ms": 43.928,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 50,
+          "event": "periodic"
+        }
+      ]
+    },
+    {
+      "policy": "meta",
+      "scenario": {
+        "name": "synth-large-2026",
+        "tier": "large",
+        "planets": 10000,
+        "routes": 100000,
+        "wormholes": 2100,
+        "spacecraft": 1500,
+        "missions": 5062,
+        "events": 12,
+        "population": 1417833267.693,
+        "budget": 4200.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "tree",
+        "route_expansions": 2000,
+        "route_cache_size": 12000,
+        "allocation_strategy": "cwaf",
+        "scheduling_strategy": "greedy",
+        "infrastructure_strategy": "greedy",
+        "max_craft_candidates": 8,
+        "max_allocation_sinks": 80,
+        "max_donors_per_sink": 4,
+        "max_infra_candidates": 500,
+        "local_search": true,
+        "replan_full_threshold": 0.35,
+        "note": "meta: size-aware portfolio; event-scoped"
+      },
+      "quality": 84.553,
+      "competition": 82.0777,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.5649,
+        "economic_growth": 12.8881,
+        "scientific_progress": 2.3229,
+        "territorial_expansion": 6.5,
+        "mission_success": 9.9931
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.98187,
+        "economy": 0.92058,
+        "science": 0.23229,
+        "expansion": 0.92857,
+        "mission_success": 0.66621,
+        "shortage": 0.01813,
+        "waste": 0.00282,
+        "transport_index": 0.00328,
+        "risk_index": 0.12758,
+        "time_norm": 0.07009,
+        "memory_norm": 0.04316
+      },
+      "missions_completed": 2767,
+      "missions_failed": 615,
+      "missions_pending": 1680,
+      "missions_total": 5062,
+      "delivered": 451347.92,
+      "shortage": 3215782.14,
+      "waste": 532510.15,
+      "assignments": 3806,
+      "builds_completed": 52,
+      "route_failures": 625,
+      "execution_seconds": 12.617,
+      "peak_memory_mb": 176.79,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 331.819,
+      "max_replan_ms": 907.883,
+      "route_queries": 89334,
+      "cache_hit_rate": 0.5327,
+      "nodes_expanded": 16328,
+      "schedule_candidates": 43664,
+      "search_reduction": 99.998,
+      "cache_invalidations": 136,
+      "replan_preserved": 29890,
+      "replan_invalidated": 1,
+      "replan_recomputed_missions": 3,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 1.0,
+      "replan_scope": [
+        {
+          "elapsed_ms": 43.784,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 921,
+          "recomputed_missions": 0,
+          "event": "population_surge"
+        },
+        {
+          "elapsed_ms": 67.573,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 921,
+          "recomputed_missions": 0,
+          "event": "population_surge"
+        },
+        {
+          "elapsed_ms": 7.606,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 921,
+          "recomputed_missions": 0,
+          "event": "pirate_blockade"
+        },
+        {
+          "elapsed_ms": 709.497,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 631,
+          "recomputed_missions": 1,
+          "event": "medical_emergency"
+        },
+        {
+          "elapsed_ms": 73.071,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 633,
+          "recomputed_missions": 0,
+          "event": "resource_unavailable"
+        },
+        {
+          "elapsed_ms": 632.63,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 312,
+          "event": "periodic"
+        }
+      ]
+    },
+    {
+      "policy": "meta",
+      "scenario": {
+        "name": "synth-extreme-2026",
+        "tier": "extreme",
+        "planets": 100001,
+        "routes": 1000004,
+        "wormholes": 21036,
+        "spacecraft": 10000,
+        "missions": 50054,
+        "events": 12,
+        "population": 14377699814.569,
+        "budget": 9000.0,
+        "horizon_days": 30.0,
+        "seed": 2026
+      },
+      "strategy": {
+        "route_strategy": "tree",
+        "route_expansions": 1,
+        "route_cache_size": 20000,
+        "allocation_strategy": "cwaf",
+        "scheduling_strategy": "greedy",
+        "infrastructure_strategy": "greedy",
+        "max_craft_candidates": 2,
+        "max_allocation_sinks": 30,
+        "max_donors_per_sink": 4,
+        "max_infra_candidates": 180,
+        "local_search": false,
+        "replan_full_threshold": 0.35,
+        "note": "meta: size-aware portfolio; event-scoped"
+      },
+      "quality": 82.3326,
+      "competition": 71.0998,
+      "components": {
+        "population_survival": 30.0,
+        "resource_security": 23.5119,
+        "economic_growth": 12.9054,
+        "scientific_progress": 0.225,
+        "territorial_expansion": 7.0,
+        "mission_success": 9.4672
+      },
+      "normalized": {
+        "population_survival_rate": 1.0,
+        "resource_security": 0.97966,
+        "economy": 0.92181,
+        "science": 0.0225,
+        "expansion": 1.0,
+        "mission_success": 0.63115,
+        "shortage": 0.02034,
+        "waste": 0.00342,
+        "transport_index": 0.00286,
+        "risk_index": 0.13709,
+        "time_norm": 0.62636,
+        "memory_norm": 0.29176
+      },
+      "missions_completed": 24740,
+      "missions_failed": 5967,
+      "missions_pending": 19347,
+      "missions_total": 50054,
+      "delivered": 4018055.34,
+      "shortage": 36667931.9,
+      "waste": 6562518.87,
+      "assignments": 36128,
+      "builds_completed": 106,
+      "route_failures": 5997,
+      "execution_seconds": 112.745,
+      "peak_memory_mb": 1195.04,
+      "events": 12,
+      "replans": 16,
+      "avg_replan_ms": 3468.292,
+      "max_replan_ms": 10066.744,
+      "route_queries": 324780,
+      "cache_hit_rate": 0.3971,
+      "nodes_expanded": 0,
+      "schedule_candidates": 162584,
+      "search_reduction": 100.0,
+      "cache_invalidations": 20000,
+      "replan_preserved": 349347,
+      "replan_invalidated": 3,
+      "replan_recomputed_missions": 7,
+      "full_replans": 0,
+      "incremental_replans": 12,
+      "incremental_preservation": 1.0,
+      "replan_scope": [
+        {
+          "elapsed_ms": 4937.516,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 16840,
+          "recomputed_missions": 1,
+          "event": "high_priority_mission"
+        },
+        {
+          "elapsed_ms": 138.852,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 16841,
+          "recomputed_missions": 0,
+          "event": "production_drop"
+        },
+        {
+          "elapsed_ms": 3530.943,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 15542,
+          "recomputed_missions": 1,
+          "event": "medical_emergency"
+        },
+        {
+          "elapsed_ms": 287.73,
+          "mode": "incremental",
+          "invalidated": 0,
+          "preserved": 15543,
+          "recomputed_missions": 0,
+          "event": "new_colony"
+        },
+        {
+          "elapsed_ms": 8065.124,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 14290,
+          "event": "periodic"
+        },
+        {
+          "elapsed_ms": 5298.99,
+          "mode": "periodic",
+          "new_missions": 5,
+          "preserved": 5396,
+          "event": "periodic"
+        }
+      ]
+    }
+  ],
+  "algorithm_comparison": {
+    "routing": {
+      "astar": {
+        "queries": 24,
+        "found": 24,
+        "avg_ms": 0.2666,
+        "avg_distance": 538.195,
+        "avg_time": 2.365,
+        "avg_risk": 0.03866,
+        "nodes_expanded": 479,
+        "route_queries": 24
+      },
+      "dijkstra": {
+        "queries": 24,
+        "found": 24,
+        "avg_ms": 0.4603,
+        "avg_distance": 538.195,
+        "avg_time": 2.365,
+        "avg_risk": 0.03866,
+        "nodes_expanded": 1054,
+        "route_queries": 24
+      },
+      "bidirectional": {
+        "queries": 24,
+        "found": 24,
+        "avg_ms": 0.3286,
+        "avg_distance": 537.278,
+        "avg_time": 2.362,
+        "avg_risk": 0.04254,
+        "nodes_expanded": 782,
+        "route_queries": 24
+      },
+      "tree": {
+        "queries": 24,
+        "found": 24,
+        "avg_ms": 0.0529,
+        "avg_distance": 798.321,
+        "avg_time": 3.971,
+        "avg_risk": 0.04212,
+        "nodes_expanded": 0,
+        "route_queries": 24
+      },
+      "pareto": {
+        "queries": 10,
+        "avg_front_size": 4.2,
+        "max_front_size": 8,
+        "avg_ms": 10.8925,
+        "labels_generated": 22157,
+        "labels_pruned": 17600
+      },
+      "cache": {
+        "entries": 0,
+        "capacity": 40000,
+        "edge_dependencies": 0,
+        "node_dependencies": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "allocation": {
+      "mcmf": {
+        "seconds": 0.0367,
+        "flows": 126,
+        "transferred": 123806.2,
+        "cost": 5.3459,
+        "unmet": 1,
+        "candidates": 480,
+        "augmentations": 132
+      },
+      "cwaf": {
+        "seconds": 0.0054,
+        "flows": 60,
+        "transferred": 41303.17,
+        "cost": 17766.3192,
+        "unmet": 35,
+        "candidates": 480
+      }
+    },
+    "infrastructure": {
+      "greedy": {
+        "seconds": 0.0007,
+        "projects": 9,
+        "cost": 858.0,
+        "value": 160.03,
+        "states": 98,
+        "optimality_gap": 0.042
+      },
+      "dp": {
+        "seconds": 0.0072,
+        "projects": 9,
+        "cost": 892.0,
+        "value": 163.023,
+        "states": 74970,
+        "optimality_gap": 0.0
+      },
+      "bnb": {
+        "seconds": 0.0039,
+        "projects": 9,
+        "cost": 892.0,
+        "value": 163.023,
+        "states": 5144,
+        "optimality_gap": 0.0
+      }
+    },
+    "scheduling": {
+      "greedy": {
+        "seconds": 0.0674,
+        "assignments": 53,
+        "unassigned": 0,
+        "on_time": 47,
+        "delayed": 6,
+        "objective": 16458.34,
+        "states": 1,
+        "candidates": 409
+      },
+      "greedy_ls": {
+        "seconds": 0.0808,
+        "assignments": 53,
+        "unassigned": 0,
+        "on_time": 48,
+        "delayed": 5,
+        "objective": 16582.76,
+        "states": 5,
+        "candidates": 1636
+      },
+      "beam": {
+        "seconds": 0.1502,
+        "assignments": 53,
+        "unassigned": 0,
+        "on_time": 47,
+        "delayed": 6,
+        "objective": 16494.19,
+        "states": 414,
+        "candidates": 3227
+      },
+      "bnb_7_missions": {
+        "seconds": 0.2397,
+        "assignments": 7,
+        "objective": 1492.51,
+        "states": 4018,
+        "candidates": 7789
+      }
+    },
+    "dynamic_replanning": {
+      "trials": [
+        {
+          "event": 0,
+          "edge": 66,
+          "invalidated": 2,
+          "preserved": 51,
+          "recomputed_missions": 2,
+          "cache_invalidations": 4,
+          "elapsed_ms": 2.662,
+          "mode": "incremental"
+        },
+        {
+          "event": 1,
+          "edge": 338,
+          "invalidated": 1,
+          "preserved": 52,
+          "recomputed_missions": 1,
+          "cache_invalidations": 3,
+          "elapsed_ms": 1.188,
+          "mode": "incremental"
+        },
+        {
+          "event": 2,
+          "edge": 366,
+          "invalidated": 1,
+          "preserved": 52,
+          "recomputed_missions": 1,
+          "cache_invalidations": 7,
+          "elapsed_ms": 1.354,
+          "mode": "incremental"
+        },
+        {
+          "event": 3,
+          "edge": 102,
+          "invalidated": 1,
+          "preserved": 52,
+          "recomputed_missions": 1,
+          "cache_invalidations": 7,
+          "elapsed_ms": 0.659,
+          "mode": "incremental"
+        },
+        {
+          "event": 4,
+          "edge": 138,
+          "invalidated": 1,
+          "preserved": 52,
+          "recomputed_missions": 1,
+          "cache_invalidations": 5,
+          "elapsed_ms": 0.71,
+          "mode": "incremental"
+        },
+        {
+          "event": 5,
+          "edge": 374,
+          "invalidated": 1,
+          "preserved": 52,
+          "recomputed_missions": 1,
+          "cache_invalidations": 3,
+          "elapsed_ms": 2.242,
+          "mode": "incremental"
+        },
+        {
+          "event": 6,
+          "edge": 282,
+          "invalidated": 2,
+          "preserved": 51,
+          "recomputed_missions": 2,
+          "cache_invalidations": 9,
+          "elapsed_ms": 2.646,
+          "mode": "incremental"
+        }
+      ],
+      "avg_incremental_ms": 1.637,
+      "avg_cold_full_ms": 236.198,
+      "speedup": 144.262,
+      "preserved_assignments": 362,
+      "invalidated_assignments": 9,
+      "preservation_rate": 0.9757,
+      "full_modes": 0
+    }
+  },
+  "figures": [
+    "results\\figures\\allocation_transfer.png",
+    "results\\figures\\incremental_vs_cold.png",
+    "results\\figures\\infrastructure_value.png",
+    "results\\figures\\mission_outcomes.png",
+    "results\\figures\\replan_latency.png",
+    "results\\figures\\routing_runtime.png",
+    "results\\figures\\scalability_memory.png",
+    "results\\figures\\scalability_quality.png",
+    "results\\figures\\scalability_runtime.png",
+    "results\\figures\\scheduling_objective.png"
+  ],
+  "markdown": "results\\benchmark.md"
+}
