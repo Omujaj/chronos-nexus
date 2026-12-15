@@ -219,11 +219,11 @@ Quality is a bounded 0–100 blend:
 
 $$
 \begin{aligned}
-Q =& 30\,S_{pop} + 24\,S_{res} + 14\,S_{econ} + 10\,S_{sci}\\
-&+ 7\,S_{exp} + 15\,S_{mission}
-- 10\,P_{short} - 4\,P_{waste} - 4\,P_{transport} - 4\,P_{risk}
+Q &= 30\,S_{\text{pop}} + 24\,S_{\text{res}} + 14\,S_{\text{econ}} + 10\,S_{\text{sci}} \\
+  &\quad + 7\,S_{\text{exp}} + 15\,S_{\text{mission}} - 10\,P_{\text{short}} - 4\,P_{\text{waste}} - 4\,P_{\text{transport}} - 4\,P_{\text{risk}}
 \end{aligned}
 $$
+
 
 where each component is normalized to `[0,1]`.
 
