@@ -165,7 +165,7 @@ A mission has origin, destination, cargo type/amount, deadline, priority, import
 
 - route `P` for each mission chunk;
 - ship assignment `s`, departure time `τ`, cargo load `q`;
-- resource transfer flows `x_{ij}^r`;
+- resource transfer flows `$x_{ij}^r$`;
 - facility binaries `y_f`;
 - proactive missions generated from predicted shortages.
 
@@ -173,11 +173,9 @@ A mission has origin, destination, cargo type/amount, deadline, priority, import
 
 The route objective is a scalarized five-term cost:
 
-\[
-J(P)=w_d\frac{D(P)}{D_0}+w_f\frac{F(P)}{F_0}+w_t\frac{T(P)}{T_0}+w_\rho\frac{\rho(P)}{\rho_0}+w_r\frac{-\ln R(P)}{R_0}
-\]
+$$J(P)=w_d\frac{D(P)}{D_0}+w_f\frac{F(P)}{F_0}+w_t\frac{T(P)}{T_0}+w_\rho\frac{\rho(P)}{\rho_0}+w_r\frac{-\ln R(P)}{R_0}$$
 
-where \(D,F,T\) are path sums, \(\rho(P)=1-\prod_e(1-\rho_e)\), \(R(P)=\prod_e r_e\), and the denominators are reference scales. Four profiles are built in:
+where $D,F,T$ are path sums, $\rho(P)=1-\prod_e(1-\rho_e)$, $R(P)=\prod_e r_e$, and the denominators are reference scales. Four profiles are built in:
 
 | Profile | Distance | Fuel | Time | Risk | Reliability | Use |
 |---|---:|---:|---:|---:|---:|---|
@@ -188,30 +186,30 @@ where \(D,F,T\) are path sums, \(\rho(P)=1-\prod_e(1-\rho_e)\), \(R(P)=\prod_e r
 
 The resource allocation objective is
 
-\[
+$$
 \min \sum_{r}\sum_{(i,j)} \kappa_{ij}^r x_{ij}^r
 + \lambda\sum_{p,r}\text{unmet}_{p,r}
 + \mu\sum_{e}\text{waste}_e
-\]
+$$  
 
 subject to source supply, sink demand, route capacity, spacecraft capacity and non-negativity. Transportation cost includes distance, fuel, time, risk and an operating-cost proxy.
 
 The mission scheduling objective is
 
-\[
+$$
 \max \sum_k v_k\,\mathbb{P}(\text{on time})_k\,\mathbb{P}(\text{success})_k
 - \text{transport cost} - \text{lateness penalty}
-\]
+$$
 
 subject to ship availability, capability, cargo, fuel, route capacity and deadline constraints.
 
 The infrastructure objective is a 0/1 knapsack:
 
-\[
+$$
 \max \sum_f v_f y_f
 \quad\text{s.t.}\quad
 \sum_f c_f y_f\le B,\; y_f\in\{0,1\}
-\]
+$$
 
 with a strategic science floor (Section 8.4).
 
@@ -219,13 +217,13 @@ with a strategic science floor (Section 8.4).
 
 Quality is a bounded 0–100 blend:
 
-\[
+$$
 \begin{aligned}
 Q =& 30\,S_{pop} + 24\,S_{res} + 14\,S_{econ} + 10\,S_{sci}\\
-   &+ 7\,S_{exp} + 15\,S_{mission}
-   - 10\,P_{short} - 4\,P_{waste} - 4\,P_{transport} - 4\,P_{risk}
+&+ 7\,S_{exp} + 15\,S_{mission}
+- 10\,P_{short} - 4\,P_{waste} - 4\,P_{transport} - 4\,P_{risk}
 \end{aligned}
-\]
+$$
 
 where each component is normalized to `[0,1]`.
 
@@ -240,17 +238,13 @@ where each component is normalized to `[0,1]`.
 
 The competition score adds efficiency:
 
-\[
-\text{Score}=Q-12\,\frac{T}{T_{budget}}-8\,\frac{M}{M_{budget}}-10\,R_{index}-4\,C_{transport}
-\]
+$$\text{Score}=Q-12\,\frac{T}{T_{budget}}-8\,\frac{M}{M_{budget}}-10\,R_{index}-4\,C_{transport}$$
 
 with each normalized ratio clipped to `[0,1]`. This directly implements the suggested `αQ − βT − γM − δR` model.
 
 Science uses two channels because a single research station is invisible in a 100,000-world arithmetic mean:
 
-\[
-S_{sci}=0.55\min(1,\Delta tech/0.005)+0.45\min(1,\text{research builds}/(n/5000)).
-\]
+$$S_{sci}=0.55\min(1,\Delta tech/0.005)+0.45\min(1,\text{research builds}/(n/5000)).$$
 
 ---
 
@@ -311,9 +305,7 @@ S_{sci}=0.55\min(1,\Delta tech/0.005)+0.45\min(1,\text{research builds}/(n/5000)
 
 A* uses the admissible heuristic
 
-\[
-h(v)=w_d\frac{\lVert x_v-x_t\rVert_2}{D_0}
-\]
+$$h(v)=w_d\frac{\lVert x_v-x_t\rVert_2}{D_0}$$
 
 The remaining terms (fuel, time, risk, reliability) are non-negative, and path distance is at least Euclidean distance, so `h` never overestimates. With `w_d=0` it degenerates to Dijkstra. The implementation uses generation-stamped arrays, so each query is O(V+E) space without clearing O(V) state per call.
 
@@ -414,17 +406,17 @@ Value combines predicted deficit relief, population, strategic importance, techn
 
 For every `(planet, resource)`:
 
-\[
+$$
 \text{projected} = stock + (0.85\,production - consumption)\cdot H + inTransit
-\]
+$$
 
-\[
+$$
 deficit = \max(0, reserve - projected)
-\]
+$$
 
-\[
+$$
 daysToShortage = \begin{cases}(stock-reserve)/(consumption-0.85\,production) & \text{if net < 0}\\0 & \text{if stock<reserve}\\\infty & \text{otherwise}\end{cases}
-\]
+$$
 
 Criticality = resource importance × planet strategic value × urgency × deficit size. Predictions are sorted and top flows become proactive missions with deadlines before the predicted breach.
 
@@ -733,9 +725,9 @@ Only the affected cargo is released. In the dedicated test, a route collapse inv
 
 For an event affecting `e` edges, `v` nodes, `c` ships and `k` predictions:
 
-\[
+$$
 T_{replan}=O(kR + A_{aff}R + A_{fixed}\log A_{fixed} + \text{schedule}(J_{aff}))
-\]
+$$
 
 The `A_fixed log A_fixed` term reconstructs per-ship free timelines; the `J_aff` term is only the lost cargo. A full replan is O(VR + A R + schedule(J)).
 
@@ -757,9 +749,9 @@ During full simulations the benchmark logged 12 incremental replans and 4 period
 
 1. **Reliability**: each edge has a success probability; path success is the product. The scheduler multiplies loaded, deadhead and ship reliability.
 2. **Travel-time variance**: each edge time has 12% standard deviation; path variance is the sum of squares; on-time probability is
-   \[
+   $$
    \Pr[\text{arrival}\le d]=\Phi\left(\frac{d-\mathbb E[\text{arrival}]}{\sigma}\right)
-   \]
+   $$
    using `erf`.
 3. **Production haircut**: prediction uses 85% of positive production, a deterministic lower-confidence proxy.
 4. **Simulated execution**: travel duration is lognormal (σ=0.11, clipped 0.70–1.65); failure is sampled against path success. This means the plan is evaluated under uncertainty, not only in expectation.
