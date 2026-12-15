@@ -119,27 +119,23 @@ event → impact set → invalidate cache paths → release dependent assignment
 
 Let
 
-\[
-G=(V,E),\quad |V|=n,\quad |E|=m
-\]
+$$G=(V,E),\quad |V|=n,\quad |E|=m$$
 
 be a directed weighted graph. Vertex `v` is a planet, colony or station. Edge `e=(u,v)` is a directed route with
 
-\[
-e=(d_e,\; t_e,\; f_e,\; \rho_e,\; c_e,\; r_e,\; a_e)
-\]
+$$e=(d_e,\; t_e,\; f_e,\; \rho_e,\; c_e,\; r_e,\; a_e)$$
 
 where:
 
 | Symbol | Meaning |
 |---|---|
-| \(d_e\) | distance |
-| \(t_e\) | expected travel time |
-| \(f_e\) | fuel consumption |
-| \(\rho_e\in[0,1]\) | incident risk level |
-| \(c_e\) | maximum cargo per traversal |
-| \(r_e\in[0,1]\) | reliability (success probability) |
-| \(a_e\in\{0,1\}\) | current availability |
+| $d_e$ | distance |
+| $t_e$ | expected travel time |
+| $f_e$ | fuel consumption |
+| $\rho_e\in[0,1]$ | incident risk level |
+| $c_e$ | maximum cargo per traversal |
+| $r_e\in[0,1]$ | reliability (success probability) |
+| $a_e\in\{0,1\}$ | current availability |
 
 The graph is dynamic: edges may disappear, risk/capacity may change, nodes may die, and new nodes/edges may appear.
 
