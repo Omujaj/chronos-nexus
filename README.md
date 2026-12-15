@@ -186,20 +186,17 @@ where $D,F,T$ are path sums, $\rho(P)=1-\prod_e(1-\rho_e)$, $R(P)=\prod_e r_e$, 
 
 The resource allocation objective is
 
-$$
-\min \sum_{r}\sum_{(i,j)} \kappa_{ij}^r x_{ij}^r
-+ \lambda\sum_{p,r}\text{unmet}_{p,r}
-+ \mu\sum_{e}\text{waste}_e
-$$  
+$$ \min \sum_{r}\sum_{(i,j)} \kappa_{ij}^r x_{ij}^r + \lambda\sum_{p,r}\text{unmet}_{p,r} + \mu\sum_{e}\text{waste}_e $$
+ 
 
 subject to source supply, sink demand, route capacity, spacecraft capacity and non-negativity. Transportation cost includes distance, fuel, time, risk and an operating-cost proxy.
 
 The mission scheduling objective is
 
 $$
-\max \sum_k v_k\,\mathbb{P}(\text{on time})_k\,\mathbb{P}(\text{success})_k
-- \text{transport cost} - \text{lateness penalty}
+\max \sum_{k} v_k \, \mathbb{P}(\text{on time}_k) \, \mathbb{P}(\text{success}_k) - \text{transport cost} - \text{lateness penalty}
 $$
+
 
 subject to ship availability, capability, cargo, fuel, route capacity and deadline constraints.
 
@@ -415,8 +412,13 @@ deficit = \max(0, reserve - projected)
 $$
 
 $$
-daysToShortage = \begin{cases}(stock-reserve)/(consumption-0.85\,production) & \text{if net < 0}\\0 & \text{if stock<reserve}\\\infty & \text{otherwise}\end{cases}
+\text{daysToShortage} = \begin{cases} 
+\dfrac{\text{stock} - \text{reserve}}{\text{consumption} - 0.85 \cdot \text{production}} & \text{if net} > 0 \\
+0 & \text{if stock} \le \text{reserve} \\
+\infty & \text{otherwise} 
+\end{cases}
 $$
+
 
 Criticality = resource importance × planet strategic value × urgency × deficit size. Predictions are sorted and top flows become proactive missions with deadlines before the predicted breach.
 
@@ -749,9 +751,10 @@ During full simulations the benchmark logged 12 incremental replans and 4 period
 
 1. **Reliability**: each edge has a success probability; path success is the product. The scheduler multiplies loaded, deadhead and ship reliability.
 2. **Travel-time variance**: each edge time has 12% standard deviation; path variance is the sum of squares; on-time probability is
-   $$
-   \Pr[\text{arrival}\le d]=\Phi\left(\frac{d-\mathbb E[\text{arrival}]}{\sigma}\right)
-   $$
+ $$
+\Pr[\text{arrival} \le d] = \Phi\left(\frac{d - \mathbb{E}[\text{arrival}]}{\sigma}\right)
+$$
+
    using `erf`.
 3. **Production haircut**: prediction uses 85% of positive production, a deterministic lower-confidence proxy.
 4. **Simulated execution**: travel duration is lognormal (σ=0.11, clipped 0.70–1.65); failure is sampled against path success. This means the plan is evaluated under uncertainty, not only in expectation.
